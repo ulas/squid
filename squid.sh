@@ -55,9 +55,6 @@ open_firewall_port() {
   if command -v iptables >/dev/null 2>&1; then
     iptables -C INPUT -p tcp --dport "${port}" -j ACCEPT 2>/dev/null || \
       iptables -I INPUT -p tcp --dport "${port}" -j ACCEPT 2>/dev/null || true
-    if command -v netfilter-persistent >/dev/null 2>&1; then
-      netfilter-persistent save >/dev/null 2>&1 || true
-    fi
   fi
 }
 
@@ -184,13 +181,13 @@ install_squid() {
   echo "[2/4] Squid ve gerekli araclar kuruluyor..."
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
-  apt-get install -y -qq squid apache2-utils ufw iptables-persistent iproute2
+  apt-get install -y -qq squid apache2-utils ufw iproute2
 
   echo "[3/4] Squid yapilandirmasi olusturuluyor (Port: ${PROXY_PORT}, Mod: ${AUTH_MODE})..."
   write_squid_conf
 
   if ! squid -k parse >/dev/null 2>&1; then
-    echo "[HATA] Squid yapilandirmasinda sözdizimi hatasi tespit edildi!"
+    echo "[HATA] Squid yapilandirmasinda sozdizimi hatasi tespit edildi!"
     squid -k parse
     exit 1
   fi
