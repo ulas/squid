@@ -15,7 +15,7 @@ Debian (11 / 12 / 13) ve Ubuntu (20.04 / 22.04 / 24.04 / 26.04 LTS) sistemler i�
 ## Hızlı Kurulum
 
 ```bash
-apt-get update && apt-get install -y curl && curl -fsSL [https://raw.githubusercontent.com/ulas/squid/main/squid.sh](https://raw.githubusercontent.com/ulas/squid/main/squid.sh) -o squid.sh && chmod +x squid.sh && ./squid.sh
+apt-get update && apt-get install -y curl && curl -fsSL https://raw.githubusercontent.com/ulas/squid/main/squid.sh -o squid.sh && chmod +x squid.sh && ./squid.sh
 ```
 
 ## Tek Komutla Otomatik Kurulum ve Parametreler
